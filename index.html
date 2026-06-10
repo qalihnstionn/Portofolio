@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Muhammad Gallyh Nst</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+        
+        .slide-section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+        
+        @keyframes slideUpFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideDownFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .water-text-up {
+            opacity: 0;
+        }
+        .water-text-up.reveal-up {
+            animation: slideUpFloat 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+        .water-text-down {
+            opacity: 0;
+        }
+        .water-text-down.reveal-down {
+            animation: slideDownFloat 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+        
+        .bubble-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(59,130,246,0.05) 80%);
+            border-radius: 50%;
+            animation: floatBubble 12s infinite ease-in-out;
+        }
+        
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.25;
+            }
+            80% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-150px) translateX(40px);
+                opacity: 0;
+            }
+        }
+        
+        .navbar-center {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .nav-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 999px;
+            padding: 6px 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .dark .nav-wrapper {
+            background: rgba(30, 41, 59, 0.92);
+            border-color: rgba(71, 85, 105, 0.5);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 1px 4px rgba(0,0,0,0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+            padding: 0.45rem 1.25rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #475569;
+            letter-spacing: 0.01em;
+            border-radius: 999px;
+        }
+        
+        .dark .nav-link {
+            color: #94a3b8;
+        }
+        
+        .nav-link.active {
+            color: #2563eb !important;
+            font-weight: 700;
+        }
+        
+        .dark .nav-link.active {
+            color: #60a5fa !important;
+        }
+        
+        .nav-bubble {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 38px;
+            background: rgba(59, 130, 246, 0.15);
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.4, 1);
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(2px);
+        }
+        .dark .card-hover {
+            background: rgba(30,41,59,0.9);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 25px -12px rgba(37,99,235,0.3);
+        }
+        
+        .float-image {
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .glow-pulse-blue {
+            animation: glowPulse 2s infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(59,130,246,0.3); }
+            50% { box-shadow: 0 0 15px rgba(59,130,246,0.5); }
+        }
+        
+        .scroll-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(59,130,246,0.75);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            color: white;
+            font-weight: 500;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            animation: bounceHint 1.5s infinite;
+        }
+        
+        .scroll-hint.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        @keyframes bounceHint {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        .contact-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+        
+        .contact-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 2rem;
+        }
+        
+        .contact-footer {
+            margin-top: auto;
+            padding-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 640px) {
+            .nav-wrapper { gap: 0rem; padding: 4px 6px; }
+            .nav-link { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+            .nav-bubble { height: 32px; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 text-slate-800 dark:text-slate-100 overflow-x-hidden">
+    <div class="bubble-bg" id="bubbleContainer"></div>
+
+    <nav class="fixed top-0 left-0 w-full bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg z-50 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between relative">
+            <div class="w-10"></div>
+            <div class="navbar-center">
+                <div class="nav-wrapper" id="navWrapper">
+                    <a href="#home" data-section="home" class="nav-link">Beranda</a>
+                    <a href="#about" data-section="about" class="nav-link">Tentang</a>
+                    <a href="#projects" data-section="projects" class="nav-link">Pengalaman</a>
+                    <a href="#contact" data-section="contact" class="nav-link">Kontak</a>
+                    <div class="nav-bubble" id="navBubble"></div>
+                </div>
+            </div>
+            <button id="dark-toggle" class="p-2 rounded-full hover:bg-blue-100 dark:hover:bg-slate-800 transition-colors">
+                <i class="fas fa-moon text-xl dark:hidden text-blue-600"></i>
+                <i class="fas fa-sun text-xl hidden dark:block text-yellow-300"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="slide-section flex items-center justify-center pt-16 px-4">
+            <div class="max-w-5xl w-full grid md:grid-cols-2 gap-12 items-center z-10 py-12">
+                <div class="space-y-6 water-text-up" data-animate="up">
+                    <p class="text-sm uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold">Hai, Saya</p>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-blue-700 dark:text-blue-400" id="typing-name"></h1>
+                    <p class="text-xl md:text-2xl font-semibold text-slate-700 dark:text-slate-300">Computer Engineer Student</p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Mahasiswa S1 Informatika di Universitas Satya Terra Bhinneka. Berfokus pada dunia IT, cepat beradaptasi, dan selalu bersemangat mempelajari hal-hal baru, kini fokus mengembangkan keahlian agar siap terus berkembang menghadapi tantangan teknologi.</p>
+                    <div class="flex space-x-4 pt-4">
+                        <a href="#projects" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-full shadow-lg hover:bg-blue-700 transition-all glow-pulse-blue">Lihat Pengalaman</a>
+                    </div>
+                </div>
+                <div class="flex justify-center water-text-down" data-animate="down">
+                    <div class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-blue-300 shadow-xl dark:border-blue-700 float-image">
+                        <img src="Galih latar biru.png" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="slide-section py-20 px-4 flex items-center justify-center">
+            <div class="max-w-4xl mx-auto space-y-12 w-full">
+                <div class="text-center md:text-left space-y-4 water-text-up" data-animate="up">
+                    <h2 class="text-3xl font-bold border-b-2 border-blue-500 inline-block pb-2 text-blue-800 dark:text-blue-300">Tentang Saya</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Dunia teknologi yang terus berubah selalu menjadi ruang yang menarik untuk saya eksplorasi. Melalui perjalanan kuliah Informatika di Universitas Satya Terra Bhinneka, fokus saya saat ini adalah memperkuat fondasi di bidang IT, mulai dari pemecahan masalah hingga eksperimen dengan kode. Latar belakang dari SMAN 1 Pantai Cermin membawa nilai kedisiplinan yang kuat dalam membentuk etos belajar saya yang konsisten. Saya juga tipe yang mudah membaur di lingkungan baru, senang berkolaborasi dalam tim, dan selalu antusias meningkatkan keahlian demi menghadapi dinamika teknologi masa depan.</p>
+                </div>
+                
+                <div class="space-y-6 water-text-down" data-animate="down">
+                    <h3 class="text-xl font-bold text-blue-700 dark:text-blue-400">Perjalanan Saya</h3>
+                    <div class="border-l-2 border-blue-300 dark:border-blue-700 pl-6 space-y-8 relative">
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-blue-500 shadow-md"></div>
+                            <span class="text-sm font-semibold text-blue-500">2025 - Sekarang</span>
+                            <h4 class="font-bold text-lg">Universitas Satya Terra Bhinneka</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Sedang Menempuh Pendidikan Sarjana Informatika dengan mempertahankan IPK 3.6/4.0</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-blue-300"></div>
+                            <span class="text-sm font-semibold text-blue-500">2022 - 2025</span>
+                            <h4 class="font-bold text-lg">SMA Negeri 1 Pantai Cermin</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400"> Jurusan Ilmu Pengetahuan Sosial (IPS), Dengan Nilai Akhir 83,86.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="slide-section py-20 px-4 flex items-center justify-center">
+            <div class="max-w-5xl mx-auto space-y-12 w-full">
+                <div class="text-center water-text-up" data-animate="up">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-blue-500 pb-2 text-blue-800 dark:text-blue-300">Pengalaman</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-3 text-base">Beberapa pencapaian dan pengalaman yang telah saya raih</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-blue-100 dark:border-blue-800/40 card-hover water-text-down" data-animate="down">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-700 p-5 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center shadow">
+                                <i class="fas fa-gamepad text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-widest text-blue-100">Organisasi</span>
+                                <h3 class="text-lg font-bold text-white leading-tight">Ketua Panitia E-sport</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400 font-semibold">
+                                <i class="fas fa-trophy text-yellow-500"></i>
+                                <span>Mobile Legends Tournament</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Menjadi Ketua Panitia Bidang E-sport (Mobile Legends) Talent Expose & Tournament Project yang di adakan di SMA Negeri 1 Pantai Cermin.</p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-3 py-1 text-xs font-medium bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full border border-blue-200 dark:border-blue-700">Kepemimpinan</span>
+                                <span class="px-3 py-1 text-xs font-medium bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full border border-blue-200 dark:border-blue-700">Manajemen Event</span>
+                                <span class="px-3 py-1 text-xs font-medium bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full border border-blue-200 dark:border-blue-700">E-Sport</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-blue-100 dark:border-blue-800/40 card-hover water-text-up" data-animate="up">
+                        <div class="bg-gradient-to-br from-indigo-500 to-purple-700 p-5 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center shadow">
+                                <i class="fas fa-medal text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-100">Prestasi</span>
+                                <h3 class="text-lg font-bold text-white leading-tight">Juara 1 Olimpiade Geografi</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center gap-2 text-sm text-indigo-600 dark:text-indigo-400 font-semibold">
+                                <i class="fas fa-globe-asia text-indigo-500"></i>
+                                <span>Tingkat Sekolah & Provinsi</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Peraih Juara 1 Olimpiade Geografi Gelar Karya Talenta Dan Market Day Sekaligus Mengikuti Olimpiade Geografi Tingkat Provinsi.</p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-3 py-1 text-xs font-medium bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 rounded-full border border-indigo-200 dark:border-indigo-700">Olimpiade</span>
+                                <span class="px-3 py-1 text-xs font-medium bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 rounded-full border border-indigo-200 dark:border-indigo-700">Geografi</span>
+                                <span class="px-3 py-1 text-xs font-medium bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 rounded-full border border-indigo-200 dark:border-indigo-700">Juara 1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 water-text-up" data-animate="up">
+                    <div class="rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-blue-100 dark:border-blue-800/40 shadow p-5 text-center card-hover">
+                        <div class="text-3xl font-extrabold text-blue-600 dark:text-blue-400">3.6</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">IPK Saat Ini</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-blue-100 dark:border-blue-800/40 shadow p-5 text-center card-hover">
+                        <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">2+</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Pencapaian</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-blue-100 dark:border-blue-800/40 shadow p-5 text-center card-hover">
+                        <div class="text-3xl font-extrabold text-purple-600 dark:text-purple-400">1+</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Tahun Kuliah</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="slide-section contact-slide px-4">
+            <div class="contact-content">
+                <div class="max-w-xl mx-auto space-y-8 text-center w-full">
+                    <div class="water-text-up" data-animate="up">
+                        <h2 class="text-3xl font-bold inline-block border-b-2 border-blue-500 pb-2 text-blue-800 dark:text-blue-300">Hubungi Saya</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-4">Hubungi saya di bawah ini.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 water-text-down" data-animate="down">
+                        <a href="https://www.instagram.com/qalihnstionn/" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 bg-white dark:bg-slate-900 border border-blue-200 rounded-2xl shadow card-hover hover:border-blue-500 transition-all">
+                            <i class="fab fa-instagram text-2xl text-blue-600"></i>
+                            <span class="font-medium">Instagram</span>
+                        </a>
+                        <a href="https://github.com/qalihnstionn" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 bg-white dark:bg-slate-900 border border-blue-200 rounded-2xl shadow card-hover hover:border-blue-500 transition-all">
+                            <i class="fab fa-github text-2xl text-blue-600"></i>
+                            <span class="font-medium">GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-footer">
+                <footer class="w-full py-6 text-center text-xs text-blue-600 dark:text-blue-400 border-t border-blue-200 dark:border-blue-800">
+                    <p>© 2026 Muhammad Gallyh Nst</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const darkToggle = document.getElementById('dark-toggle');
+        darkToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+        
+        const nameText = "Muhammad Gallyh Nst";
+        let idx = 0;
+        function typeWriter() {
+            if (idx < nameText.length) {
+                const typingElement = document.getElementById('typing-name');
+                if (typingElement) {
+                    typingElement.innerHTML += nameText.charAt(idx);
+                }
+                idx++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.addEventListener('load', typeWriter);
+        
+        const bubbleContainer = document.getElementById('bubbleContainer');
+        for (let i = 0; i < 50; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 40 + 8;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.top = Math.random() * 100 + '%';
+            bubble.style.animationDelay = Math.random() * 10 + 's';
+            bubble.style.animationDuration = Math.random() * 10 + 6 + 's';
+            bubble.style.opacity = Math.random() * 0.3 + 0.1;
+            bubbleContainer.appendChild(bubble);
+        }
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navBubble = document.getElementById('navBubble');
+        const navWrapper = document.getElementById('navWrapper');
+        
+        function updateBubblePosition(activeLink) {
+            if (!activeLink || !navBubble || !navWrapper) return;
+            
+            const linkRect = activeLink.getBoundingClientRect();
+            const wrapperRect = navWrapper.getBoundingClientRect();
+            
+            const relativeLeft = linkRect.left - wrapperRect.left;
+            const linkWidth = linkRect.width;
+            const padding = 14;
+            
+            navBubble.style.width = (linkWidth + padding * 2) + 'px';
+            navBubble.style.left = (relativeLeft - padding) + 'px';
+        }
+        
+        if (navLinks.length > 0) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            navLinks[0].classList.add('active');
+            setTimeout(() => updateBubblePosition(navLinks[0]), 100);
+        }
+        
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                updateBubblePosition(link);
+            });
+            
+            link.addEventListener('mouseleave', () => {
+                const currentActive = document.querySelector('.nav-link.active');
+                if (currentActive) updateBubblePosition(currentActive);
+            });
+        });
+        
+
+        const sections = document.querySelectorAll('.slide-section');
+        const scrollHint = document.getElementById('scrollHint');
+        
+        function updateActiveAndHint() {
+            let currentId = '';
+            const scrollPosition = window.scrollY + 200;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                const sectionAttr = link.getAttribute('data-section');
+                if (sectionAttr === currentId) {
+                    link.classList.add('active');
+                    updateBubblePosition(link);
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            if (currentId === 'contact') {
+                scrollHint.classList.add('hide');
+            } else {
+                scrollHint.classList.remove('hide');
+            }
+        }
+        
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(updateActiveAndHint);
+        });
+        
+        window.addEventListener('resize', () => {
+            const activeLink = document.querySelector('.nav-link.active');
+            if (activeLink) updateBubblePosition(activeLink);
+        });
+      
+        const textElements = document.querySelectorAll('.water-text-up, .water-text-down');
+        
+        const textObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    if (el.classList.contains('water-text-up')) {
+                        el.classList.add('reveal-up');
+                    } else if (el.classList.contains('water-text-down')) {
+                        el.classList.add('reveal-down');
+                    }
+                    textObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -30px 0px' });
+        
+        textElements.forEach(el => textObserver.observe(el));
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const active = document.querySelector('.nav-link.active');
+                if (active) updateBubblePosition(active);
+                updateActiveAndHint();
+            }, 150);
+        });
+    </script>
+</body>
+</html>
